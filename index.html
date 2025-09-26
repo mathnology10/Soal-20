@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Pembelajaran Peluang - Data Sufficiency</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .highlight {
+            background: linear-gradient(135deg, #fef3c7, #fbbf24);
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-3 sm:px-4 lg:px-6 py-4 sm:py-6 lg:py-8 max-w-5xl">
+        <!-- Header -->
+        <div class="text-center mb-6 sm:mb-8">
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-indigo-800 mb-2 px-2">📊 Pembelajaran Peluang</h1>
+            <p class="text-sm sm:text-base lg:text-lg text-gray-600 px-2">Data Sufficiency & Peluang Tanpa Pengembalian</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-8 px-2">
+            <button onclick="showSection('materi')" class="nav-btn bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors">
+                📚 <span class="hidden xs:inline">Materi</span>
+            </button>
+            <button onclick="showSection('soal')" class="nav-btn bg-green-600 hover:bg-green-700 text-white px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors">
+                ❓ <span class="hidden xs:inline">Soal</span>
+            </button>
+            <button onclick="showSection('analisis')" class="nav-btn bg-purple-600 hover:bg-purple-700 text-white px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors">
+                🔍 <span class="hidden xs:inline">Analisis</span>
+            </button>
+            <button onclick="showSection('jawaban')" class="nav-btn bg-orange-600 hover:bg-orange-700 text-white px-3 sm:px-4 lg:px-6 py-2 sm:py-2.5 rounded-lg text-sm sm:text-base font-medium transition-colors">
+                ✅ <span class="hidden xs:inline">Jawaban</span>
+            </button>
+        </div>
+
+        <!-- Materi Section -->
+        <div id="materi" class="section bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6">
+            <h2 class="text-xl sm:text-2xl font-bold text-blue-800 mb-4 sm:mb-6 flex items-center">
+                📚 Materi: Peluang Tanpa Pengembalian
+            </h2>
+            
+            <div class="space-y-4 sm:space-y-6">
+                <div class="bg-blue-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-blue-700 mb-3">🎯 Konsep Dasar</h3>
+                    <p class="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">
+                        <strong>Peluang tanpa pengembalian</strong> adalah situasi di mana objek yang sudah diambil tidak dikembalikan ke dalam populasi.
+                    </p>
+                    <div class="bg-white p-3 sm:p-4 rounded border-l-4 border-blue-500">
+                        <p class="font-medium text-sm sm:text-base">Rumus Peluang Dua Kejadian Berurutan:</p>
+                        <p class="text-base sm:text-lg mt-2 font-mono">P(A dan B) = P(A) × P(B|A)</p>
+                        <p class="text-xs sm:text-sm text-gray-600 mt-1">di mana P(B|A) = peluang B setelah A terjadi</p>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-green-700 mb-3">🔢 Contoh Perhitungan</h3>
+                    <p class="text-sm sm:text-base text-gray-700 mb-3">Misalkan ada 5 bola merah dari total 10 bola:</p>
+                    <div class="bg-white p-3 sm:p-4 rounded">
+                        <p class="text-sm sm:text-base mb-1">• Peluang bola pertama merah: 5/10 = 1/2</p>
+                        <p class="text-sm sm:text-base mb-1">• Peluang bola kedua merah (setelah yang pertama merah): 4/9</p>
+                        <p class="font-bold text-green-700 mt-2 text-sm sm:text-base">• Peluang kedua bola merah: (5/10) × (4/9) = 20/90 = 2/9</p>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-yellow-700 mb-3">📋 Data Sufficiency</h3>
+                    <p class="text-sm sm:text-base text-gray-700 mb-3">Untuk menyelesaikan soal peluang ini, kita perlu mengetahui:</p>
+                    <ul class="list-disc list-inside space-y-1 text-gray-700 text-sm sm:text-base">
+                        <li>Jumlah bola merah</li>
+                        <li>Total jumlah bola</li>
+                    </ul>
+                    <p class="text-xs sm:text-sm text-gray-600 mt-3">Dengan kedua informasi ini, kita dapat menghitung peluang yang diminta.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Soal Section -->
+        <div id="soal" class="section bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6 hidden">
+            <h2 class="text-xl sm:text-2xl font-bold text-green-800 mb-4 sm:mb-6 flex items-center">
+                ❓ Soal Data Sufficiency
+            </h2>
+            
+            <div class="bg-gray-50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6">
+                <h3 class="text-lg sm:text-xl font-semibold mb-3 sm:mb-4">🎲 Situasi:</h3>
+                <p class="text-sm sm:text-base text-gray-700 mb-4 leading-relaxed">
+                    Di dalam sebuah kotak, terdapat beberapa bola merah, biru, dan hijau. 
+                    Dua bola diambil secara acak satu per satu <strong>tanpa pengembalian</strong>.
+                </p>
+
+                <div class="highlight p-3 sm:p-4 rounded">
+                    <p class="font-bold text-base sm:text-lg">Pertanyaan: Berapa peluang semua bola yang terambil adalah bola merah?</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 sm:space-y-4">
+                <div class="bg-blue-50 p-3 sm:p-4 rounded-lg">
+                    <h4 class="font-semibold text-blue-700 text-sm sm:text-base mb-2">Pernyataan 1:</h4>
+                    <p class="text-sm sm:text-base">Terdapat 5 bola merah dan total bola secara keseluruhan adalah 10.</p>
+                </div>
+                
+                <div class="bg-purple-50 p-3 sm:p-4 rounded-lg">
+                    <h4 class="font-semibold text-purple-700 text-sm sm:text-base mb-2">Pernyataan 2:</h4>
+                    <p class="text-sm sm:text-base">Peluang terambilnya bola merah pada pengambilan pertama adalah 1/2.</p>
+                </div>
+            </div>
+
+            <div class="mt-4 sm:mt-6">
+                <h4 class="font-semibold mb-3 text-sm sm:text-base">Pilihan Jawaban:</h4>
+                <div class="space-y-2">
+                    <button onclick="selectAnswer('A')" class="answer-btn w-full text-left p-2 sm:p-3 rounded border hover:bg-gray-50 transition-colors text-sm sm:text-base">
+                        <strong>A.</strong> Pernyataan 1 SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan 2 SAJA tidak cukup.
+                    </button>
+                    <button onclick="selectAnswer('B')" class="answer-btn w-full text-left p-2 sm:p-3 rounded border hover:bg-gray-50 transition-colors text-sm sm:text-base">
+                        <strong>B.</strong> Pernyataan 2 SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan 1 SAJA tidak cukup.
+                    </button>
+                    <button onclick="selectAnswer('C')" class="answer-btn w-full text-left p-2 sm:p-3 rounded border hover:bg-gray-50 transition-colors text-sm sm:text-base">
+                        <strong>C.</strong> DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.
+                    </button>
+                    <button onclick="selectAnswer('D')" class="answer-btn w-full text-left p-2 sm:p-3 rounded border hover:bg-gray-50 transition-colors text-sm sm:text-base">
+                        <strong>D.</strong> Pernyataan 1 SAJA cukup untuk menjawab pertanyaan dan pernyataan 2 SAJA cukup.
+                    </button>
+                    <button onclick="selectAnswer('E')" class="answer-btn w-full text-left p-2 sm:p-3 rounded border hover:bg-gray-50 transition-colors text-sm sm:text-base">
+                        <strong>E.</strong> Pernyataan 1 dan pernyataan 2 tidak cukup untuk menjawab pertanyaan.
+                    </button>
+                </div>
+            </div>
+
+            <div id="feedback" class="mt-3 sm:mt-4 hidden"></div>
+        </div>
+
+        <!-- Analisis Section -->
+        <div id="analisis" class="section bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6 hidden">
+            <h2 class="text-xl sm:text-2xl font-bold text-purple-800 mb-4 sm:mb-6 flex items-center">
+                🔍 Analisis Langkah demi Langkah
+            </h2>
+
+            <div class="space-y-4 sm:space-y-6">
+                <div class="bg-blue-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-blue-700 mb-3">📊 Analisis Pernyataan 1</h3>
+                    <div class="bg-white p-3 sm:p-4 rounded border-l-4 border-blue-500">
+                        <p class="font-medium mb-2 text-sm sm:text-base">Informasi: 5 bola merah, total 10 bola</p>
+                        <div class="space-y-1 sm:space-y-2">
+                            <p class="text-sm sm:text-base">• Peluang bola pertama merah: 5/10 = 1/2</p>
+                            <p class="text-sm sm:text-base">• Setelah 1 bola merah terambil: tersisa 4 merah dari 9 bola</p>
+                            <p class="text-sm sm:text-base">• Peluang bola kedua merah: 4/9</p>
+                            <p class="font-bold text-blue-700 text-sm sm:text-base">• Peluang kedua merah: (5/10) × (4/9) = 2/9</p>
+                        </div>
+                        <div class="mt-3 p-2 sm:p-3 bg-green-100 rounded">
+                            <p class="font-bold text-green-700 text-sm sm:text-base">✅ Pernyataan 1 CUKUP untuk menjawab!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-purple-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-purple-700 mb-3">📊 Analisis Pernyataan 2</h3>
+                    <div class="bg-white p-3 sm:p-4 rounded border-l-4 border-purple-500">
+                        <p class="font-medium mb-2 text-sm sm:text-base">Informasi: P(merah pertama) = 1/2</p>
+                        <div class="space-y-1 sm:space-y-2">
+                            <p class="text-sm sm:text-base">• Jika P(merah pertama) = 1/2, maka jumlah merah = 1/2 × total</p>
+                            <p class="text-sm sm:text-base">• Tapi kita tidak tahu total bola yang pasti</p>
+                            <p class="text-sm sm:text-base">• Contoh kemungkinan: 1 merah dari 2 total, 2 merah dari 4 total, 5 merah dari 10 total, dll.</p>
+                            <p class="text-red-600 text-sm sm:text-base">• Setiap kemungkinan memberikan jawaban berbeda!</p>
+                        </div>
+                        <div class="mt-3 p-2 sm:p-3 bg-red-100 rounded">
+                            <p class="font-bold text-red-700 text-sm sm:text-base">❌ Pernyataan 2 TIDAK CUKUP!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 p-4 sm:p-6 rounded-lg">
+                    <h3 class="text-lg sm:text-xl font-semibold text-yellow-700 mb-3">🧮 Simulasi Interaktif</h3>
+                    <div class="space-y-3 sm:space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                            <div>
+                                <label class="block font-medium mb-2 text-sm sm:text-base">Jumlah Bola Merah:</label>
+                                <input type="number" id="redBalls" value="5" min="1" max="20" class="border rounded px-3 py-2 w-full sm:w-24 text-sm sm:text-base">
+                            </div>
+                            <div>
+                                <label class="block font-medium mb-2 text-sm sm:text-base">Total Bola:</label>
+                                <input type="number" id="totalBalls" value="10" min="2" max="50" class="border rounded px-3 py-2 w-full sm:w-24 text-sm sm:text-base">
+                            </div>
+                        </div>
+                        <button onclick="calculateProbability()" class="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded font-medium w-full sm:w-auto text-sm sm:text-base">
+                            Hitung Peluang
+                        </button>
+                        <div id="calculation" class="bg-white p-3 sm:p-4 rounded border hidden">
+                            <!-- Hasil perhitungan akan muncul di sini -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Jawaban Section -->
+        <div id="jawaban" class="section bg-white rounded-xl shadow-lg p-4 sm:p-6 lg:p-8 mb-4 sm:mb-6 hidden">
+            <h2 class="text-xl sm:text-2xl font-bold text-orange-800 mb-4 sm:mb-6 flex items-center">
+                ✅ Jawaban dan Penjelasan
+            </h2>
+
+            <div class="bg-green-50 p-4 sm:p-6 rounded-lg mb-4 sm:mb-6 border-l-4 border-green-500">
+                <h3 class="text-xl sm:text-2xl font-bold text-green-700 mb-2">Jawaban: A</h3>
+                <p class="text-base sm:text-lg text-green-600">Pernyataan 1 SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan 2 SAJA tidak cukup.</p>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <div class="bg-blue-50 p-4 sm:p-6 rounded-lg">
+                    <h4 class="text-base sm:text-lg font-semibold text-blue-700 mb-3">🔍 Mengapa Pernyataan 1 Cukup?</h4>
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base">Dengan informasi "5 bola merah dari 10 total bola", kita dapat menghitung:</p>
+                        <div class="bg-white p-3 sm:p-4 rounded border overflow-x-auto">
+                            <p class="font-mono text-xs sm:text-sm">P(kedua merah) = P(merah₁) × P(merah₂|merah₁)</p>
+                            <p class="font-mono text-xs sm:text-sm">                = (5/10) × (4/9)</p>
+                            <p class="font-mono text-xs sm:text-sm">                = 20/90</p>
+                            <p class="font-mono font-bold text-xs sm:text-sm">                = 2/9 ≈ 0,222</p>
+                        </div>
+                        <p class="text-green-600 font-medium text-sm sm:text-base">✅ Informasi lengkap untuk menghitung peluang!</p>
+                    </div>
+                </div>
+
+                <div class="bg-red-50 p-4 sm:p-6 rounded-lg">
+                    <h4 class="text-base sm:text-lg font-semibold text-red-700 mb-3">❌ Mengapa Pernyataan 2 Tidak Cukup?</h4>
+                    <div class="space-y-3">
+                        <p class="text-sm sm:text-base">Pernyataan 2 hanya memberi tahu P(merah₁) = 1/2, tapi tidak spesifik tentang jumlah bola.</p>
+                        <div class="bg-white p-3 sm:p-4 rounded border">
+                            <p class="font-semibold mb-2 text-sm sm:text-base">Kemungkinan skenario:</p>
+                            <p class="text-xs sm:text-sm mb-1">• 1 merah dari 2 total → P(kedua merah) = (1/2) × (0/1) = 0</p>
+                            <p class="text-xs sm:text-sm mb-1">• 2 merah dari 4 total → P(kedua merah) = (2/4) × (1/3) = 1/6</p>
+                            <p class="text-xs sm:text-sm">• 5 merah dari 10 total → P(kedua merah) = (5/10) × (4/9) = 2/9</p>
+                        </div>
+                        <p class="text-red-600 font-medium text-sm sm:text-base">❌ Jawaban berbeda-beda, informasi tidak cukup!</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-4 sm:p-6 rounded-lg">
+                    <h4 class="text-base sm:text-lg font-semibold text-gray-700 mb-3">📚 Kesimpulan Pembelajaran</h4>
+                    <ul class="space-y-2 text-gray-700 text-sm sm:text-base">
+                        <li>• Untuk soal peluang tanpa pengembalian, kita perlu informasi lengkap tentang komposisi objek</li>
+                        <li>• Pernyataan yang memberikan jumlah spesifik lebih berguna daripada rasio saja</li>
+                        <li>• Selalu periksa apakah informasi yang diberikan cukup untuk menghitung nilai yang diminta</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedAnswer = null;
+
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.add('hidden'));
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById(sectionName).classList.add('fade-in');
+            
+            // Update nav buttons
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-white');
+            });
+            event.target.classList.add('ring-2', 'ring-white');
+        }
+
+        function selectAnswer(answer) {
+            selectedAnswer = answer;
+            
+            // Reset all buttons
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'border-blue-500', 'bg-green-100', 'border-green-500', 'bg-red-100', 'border-red-500');
+                btn.classList.add('border-gray-300');
+            });
+            
+            // Highlight selected button
+            event.target.classList.remove('border-gray-300');
+            event.target.classList.add('bg-blue-100', 'border-blue-500');
+            
+            // Show feedback
+            const feedback = document.getElementById('feedback');
+            feedback.classList.remove('hidden');
+            
+            if (answer === 'A') {
+                feedback.innerHTML = `
+                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded">
+                        <strong>✅ Benar!</strong> Pernyataan 1 memberikan informasi lengkap (5 merah dari 10 total) untuk menghitung peluang, 
+                        sedangkan pernyataan 2 hanya memberikan rasio tanpa jumlah spesifik.
+                    </div>
+                `;
+                event.target.classList.remove('bg-blue-100', 'border-blue-500');
+                event.target.classList.add('bg-green-100', 'border-green-500');
+            } else {
+                feedback.innerHTML = `
+                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
+                        <strong>❌ Kurang tepat.</strong> Coba analisis lagi: pernyataan mana yang memberikan informasi lengkap untuk menghitung peluang?
+                        <br><small>Hint: Kita perlu tahu jumlah bola merah dan total bola secara spesifik.</small>
+                    </div>
+                `;
+                event.target.classList.remove('bg-blue-100', 'border-blue-500');
+                event.target.classList.add('bg-red-100', 'border-red-500');
+            }
+        }
+
+        function calculateProbability() {
+            const red = parseInt(document.getElementById('redBalls').value);
+            const total = parseInt(document.getElementById('totalBalls').value);
+            
+            if (red > total) {
+                alert('Jumlah bola merah tidak boleh lebih dari total bola!');
+                return;
+            }
+            
+            const prob1 = red / total;
+            const prob2 = (red - 1) / (total - 1);
+            const finalProb = prob1 * prob2;
+            
+            const calculation = document.getElementById('calculation');
+            calculation.classList.remove('hidden');
+            calculation.innerHTML = `
+                <h4 class="font-bold mb-2 text-sm sm:text-base">Hasil Perhitungan:</h4>
+                <p class="text-xs sm:text-sm mb-1">• Peluang bola pertama merah: ${red}/${total} = ${prob1.toFixed(4)}</p>
+                <p class="text-xs sm:text-sm mb-1">• Peluang bola kedua merah: ${red-1}/${total-1} = ${prob2.toFixed(4)}</p>
+                <p class="font-bold text-sm sm:text-lg text-blue-700 mt-2">
+                    • Peluang kedua bola merah: ${prob1.toFixed(4)} × ${prob2.toFixed(4)} = ${finalProb.toFixed(4)}
+                </p>
+                <p class="text-xs sm:text-sm text-gray-600 mt-2">
+                    Dalam bentuk pecahan: ${red}/${total} × ${red-1}/${total-1} = ${red*(red-1)}/${total*(total-1)}
+                </p>
+            `;
+        }
+
+        // Show materi section by default
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('materi');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'985027f9c1898930',t:'MTc1ODg2MjM5MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
